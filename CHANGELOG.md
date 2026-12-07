@@ -2,6 +2,13 @@
 
 所有重要版本變更皆記錄於此檔案。本專案遵循 [Semantic Versioning](https://semver.org/) 版本規範。
 
+## [1.0.2] - 2026-12-06
+
+### Added
+- **Release 執行檔與可攜式打包自動化**：
+  - 新增 `scripts/package-release.mjs` 與 `npm run release:package`，自動打包內嵌靜態網站的獨立執行伺服器、Windows/macOS/Linux 可攜式啟動包 (`portable.zip` / `portable.tar.gz`)、純網頁靜態建置檔 (`dist.tar.gz`) 與 `SHA256SUMS.txt`。
+  - 升級 `.github/workflows/auto-release.yml`：每次 commit 推送至 `main` 後，除了建立標籤外，會自動建置並附加 **Windows 單一執行檔 (`sanxia-ward-calendar-vX.Y.Z-win-x64.exe`)** 及可攜式壓縮包至 GitHub Release 資產清單。
+
 ## [1.0.1] - 2026-12-06
 
 ### Added

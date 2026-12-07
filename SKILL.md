@@ -63,7 +63,8 @@ description: >-
 
 ## 6. 版本發行與自動化規範（每次 Commit 同步 Release）
 
-- 本專案已啟用 **每次 commit 自動同步建立 Release 標籤** 規則：
-  - **本機 Git Hook**：`.git/hooks/post-commit` 會呼叫 `scripts/auto-tag-release.mjs`，於每次 `git commit` 後自動以 `package.json` 版本（若標籤已存在則自動遞增 Patch 版號）建立對應的 annotated release tag (`vX.Y.Z`)。
-  - **GitHub Actions CI/CD**：`.github/workflows/auto-release.yml` 將於每次推送至 `main` 分支時自動執行 `npm run lint` 與 `npm run build`，並同步建立對應 Git Tag 與 GitHub Release（自動產生發行說明）。
+- 本專案已啟用 **每次 commit 自動同步建立 Release 標籤與執行檔打包** 規則：
+  - **本機 Git Hook**：`.githooks/post-commit` 會呼叫 `scripts/auto-tag-release.mjs`，於每次 `git commit` 後自動以 `package.json` 版本（若標籤已存在則自動遞增 Patch 版號）建立對應的 annotated release tag (`vX.Y.Z`)。
+  - **GitHub Actions CI/CD**：`.github/workflows/auto-release.yml` 將於每次推送至 `main` 分支時自動執行 `npm run lint`、`npm run build` 與 `scripts/package-release.mjs`，打包 Windows 單一執行檔 (`sanxia-ward-calendar-vX.Y.Z-win-x64.exe`)、跨平台可攜式啟動包 (`portable.zip` / `portable.tar.gz`)、純網頁建置檔 (`dist.tar.gz`) 與 `SHA256SUMS.txt`，並自動上傳附掛至對應的 GitHub Release。
+- 本機可直接執行 `npm run release:package` 測試產出 `release-artifacts/` 發行包。
 - 後續若有功能變更，提交前請同步更新 `package.json` 版號與 `CHANGELOG.md`。

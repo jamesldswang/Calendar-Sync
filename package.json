@@ -1,15 +1,16 @@
 {
   "name": "sanxia-ward-calendar",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "clean": "rm -rf dist server.js release-artifacts",
     "lint": "tsc --noEmit",
-    "release:tag": "node scripts/auto-tag-release.mjs"
+    "release:tag": "node scripts/auto-tag-release.mjs",
+    "release:package": "npm run build && node scripts/package-release.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
