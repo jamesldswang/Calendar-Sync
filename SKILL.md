@@ -60,3 +60,10 @@ description: >-
 - `src/services/syncEngine.ts`：唯讀差異預覽 (`prepareSyncPlan`) 與確認後執行 (`executeSyncPlan`)
 - `src/utils/urlParsers.ts`：Google Sheets / Calendar 網址解析器、民國年／西元年與時段解析
 - `src/components/`：月曆總覽 (`CalendarBoard`)、試算表異動 (`LedgerDiffView`)、來源分頁 (`SourceTabsView`)、設定與紀錄 (`SettingsView`)、同步與行程確認視窗 (`SyncConfirmModal`, `EventModal`)
+
+## 6. 版本發行與自動化規範（每次 Commit 同步 Release）
+
+- 本專案已啟用 **每次 commit 自動同步建立 Release 標籤** 規則：
+  - **本機 Git Hook**：`.git/hooks/post-commit` 會呼叫 `scripts/auto-tag-release.mjs`，於每次 `git commit` 後自動以 `package.json` 版本（若標籤已存在則自動遞增 Patch 版號）建立對應的 annotated release tag (`vX.Y.Z`)。
+  - **GitHub Actions CI/CD**：`.github/workflows/auto-release.yml` 將於每次推送至 `main` 分支時自動執行 `npm run lint` 與 `npm run build`，並同步建立對應 Git Tag 與 GitHub Release（自動產生發行說明）。
+- 後續若有功能變更，提交前請同步更新 `package.json` 版號與 `CHANGELOG.md`。

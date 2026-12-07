@@ -2,6 +2,14 @@
 
 所有重要版本變更皆記錄於此檔案。本專案遵循 [Semantic Versioning](https://semver.org/) 版本規範。
 
+## [1.0.1] - 2026-12-06
+
+### Added
+- **每次 Commit 自動同步 Release 機制**：
+  - 新增 `scripts/auto-tag-release.mjs` 與本機 `.git/hooks/post-commit`，每次 commit 後自動建立對應語意化版號標籤 (`vX.Y.Z`)。
+  - 新增 `.github/workflows/auto-release.yml`，推送至 GitHub `main` 分支後自動驗證型別、建置並同步建立 Git Tag 與 GitHub Release。
+  - 更新 `SKILL.md` 納入每次 commit 同步發行規範。
+
 ## [1.0.0] - 2026-12-06
 
 ### Added

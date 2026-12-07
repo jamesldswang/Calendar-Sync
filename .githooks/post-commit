@@ -1,0 +1,5 @@
+#!/bin/sh
+# Automatically create a release tag on every commit
+if [ -f "scripts/auto-tag-release.mjs" ]; then
+  node scripts/auto-tag-release.mjs
+fi
