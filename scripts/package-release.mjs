@@ -47,8 +47,8 @@ for (const f of distFiles) {
 // 2. Generate self-contained CommonJS standalone executable server (also target for Windows .exe packaging)
 const standaloneServerCode = `#!/usr/bin/env node
 'use strict';
-const http = require('node:http');
-const { exec } = require('node:child_process');
+const http = require('http');
+const { exec } = require('child_process');
 
 const PORT = Number(process.env.PORT || 3000);
 const ASSETS = ${JSON.stringify(embeddedAssets)};

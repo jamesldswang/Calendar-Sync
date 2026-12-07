@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -27,7 +28,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Lint and Build Web App
         run: |
@@ -46,16 +47,20 @@ jobs:
 
       - name: Build Windows x64 standalone executable (.exe)
         continue-on-error: true
+        working-directory: release-artifacts
         run: |
           TAG="${{ steps.resolve_tag.outputs.tag }}"
-          npx --yes @yao-pkg/pkg "release-artifacts/sanxia-ward-calendar-${TAG}-standalone.cjs" \
+          npx --yes @yao-pkg/pkg "sanxia-ward-calendar-${TAG}-standalone.cjs" \
             --targets node20-win-x64 \
-            --output "release-artifacts/sanxia-ward-calendar-${TAG}-win-x64.exe"
-          rm -f "release-artifacts/sanxia-ward-calendar-${TAG}-standalone.cjs"
-          (cd release-artifacts && sha256sum *.exe *.zip *.tar.gz 2>/dev/null > SHA256SUMS.txt || true)
+            --output "sanxia-ward-calendar-${TAG}-win-x64.exe"
+          rm -f "sanxia-ward-calendar-${TAG}-standalone.cjs"
+          sha256sum *.exe *.zip *.tar.gz 2>/dev/null > SHA256SUMS.txt || true
 
       - name: Clean temporary standalone script if still present
         run: rm -f release-artifacts/*-standalone.cjs
+
+      - name: List generated release assets
+        run: ls -lh release-artifacts/
 
       - name: Create Tag and Publish GitHub Release with Executables
         env:

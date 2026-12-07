@@ -2,6 +2,13 @@
 
 所有重要版本變更皆記錄於此檔案。本專案遵循 [Semantic Versioning](https://semver.org/) 版本規範。
 
+## [1.0.3] - 2026-12-06
+
+### Fixed
+- **修復 GitHub Actions Release 建置失敗問題**：
+  - 新增 `.npmrc` (`legacy-peer-deps=true`) 並於 `.github/workflows/auto-release.yml` 使用 `npm install --legacy-peer-deps`，解決 `vite@8` 與 `esbuild@0.25` 在 CI 環境的 `ERESOLVE` 相依套件衝突。
+  - 修正獨立伺服器打包腳本相容性並隔離 `@yao-pkg/pkg` 執行目錄，確保成功產出並上傳 Windows `.exe` 單一執行檔與可攜式壓縮包至 GitHub Release；同時支援 GitHub Actions 手動觸發 (`workflow_dispatch`)。
+
 ## [1.0.2] - 2026-12-06
 
 ### Added

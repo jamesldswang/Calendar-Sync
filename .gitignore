@@ -7,4 +7,6 @@ coverage/
 .env*
 !.env.example
 release-artifacts/
+public/assets/aistudio/
+
 
