@@ -1,0 +1,15 @@
+# Changelog
+
+所有重要版本變更皆記錄於此檔案。本專案遵循 [Semantic Versioning](https://semver.org/) 版本規範。
+
+## [1.0.0] - 2026-12-06
+
+### Added
+- **Google Workspace 整合**：透過 Firebase Auth 串接 Google Sheets API 與 Google Calendar API（最小權限：`spreadsheets`、`calendar.events`），採記憶體內憑證快取。
+- **台北活動一覽多工作表解析**：自動掃描來源試算表全部工作表並解析中英文日期（含西元／民國年／日期區間）、時間、地點、主辦單位與備註。
+- **三峽支會 Calendar 格式化寫入**：以 Google Sheets `batchUpdate` 寫入差異比對結果，支援新增項目粉紅色底線、更新項目舊內容刪除線＋粉紅底色紅字 (`textFormatRuns`)、移除項目刪除線及台灣時區同步時間戳記。
+- **三峽支會行事曆 Google 日曆同步與即時月曆**：同步活動至指定 Google 日曆並即時更新網頁月曆總覽、當日行程檢視、即將到來排程及單筆行程增刪修。
+- **同步前確認視窗**：於所有試算表寫入與日曆變更前呈現詳細預覽與筆數統計，經明確確認後方執行。
+- **連線與設定頁**：支援直接貼上完整 Google Sheets 與 Google Calendar 網址自動解析、異常截斷 ID 偵測提醒，以及本機同步紀錄查詢。
+- **視覺設計**：套用後現代主義解構畫風的基督主題背景畫作與霧面半透明版面設計。
+- **專案文件**：新增 `README.md`、`SKILL.md` 與 `CHANGELOG.md`。

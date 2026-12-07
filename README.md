@@ -1,11 +1,37 @@
-<div align="center">
+# 三峽支會行事曆管理 (v1.0.0)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+三峽支會行事曆管理與 Google Workspace 自動同步網頁應用程式。一鍵將「台北活動一覽」Google Sheets 中的所有工作表同步至「三峽支會 Calendar」試算表（自動套用刪除線、粉紅色底線、粉紅底色紅字更新標記與同步時間），並同步更新「三峽支會行事曆」Google 日曆，即時呈現在網頁月曆上。
 
-  <h1>Built with AI Studio</h2>
+## 主要功能
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **多工作表來源讀取**：自動偵測並讀取「台北活動一覽」Google Sheets 中的所有工作表（分頁），支援自訂納入同步的工作表範圍。
+- **試算表異動視覺標記**：
+  - **新增項目**：粉紅色底線與淡粉底色。
+  - **更新項目**：舊內容以刪除線顯示，更新內容以粉紅底色搭配紅色粗體顯示。
+  - **移除項目**：保留整列刪除線紀錄。
+  - **同步時間標註**：於工作表頂部與每筆異動列自動記錄台灣時間 (`YYYY/MM/DD HH:mm:ss`)。
+- **Google 日曆雙向排程整合**：同步最新活動至「三峽支會行事曆」Google 日曆，並即時刷新網頁月曆總覽與即將到來排程；另支援於網頁上直接新增、編輯或刪除單筆日曆行程。
+- **寫入前確認機制**：每次批次同步或單筆日曆異動前均顯示完整異動明細確認視窗，防止誤覆寫。
+- **彈性網址解析與設定**：支援直接貼上完整 Google Sheets 或 Google 日曆設定網址，自動解析試算表 ID、分頁 GID 與日曆 ID。
+- **後現代主義解構畫風主題視覺**：以基督主題的後現代解構藝術畫作為全頁氛圍背景，搭配霧面半透明卡片確保清晰閱讀體驗。
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 開發與建置指令
 
-</div>
+```bash
+# 安裝依賴
+npm install
+
+# 啟動開發伺服器 (Port 3000)
+npm run dev
+
+# 型別檢查
+npm run lint
+
+# 建置正式版本
+npm run build
+```
+
+## 相關文件
+
+- [CHANGELOG.md](./CHANGELOG.md)：版本變更紀錄
+- [SKILL.md](./SKILL.md)：同步規格、試算表格式規則與架構說明

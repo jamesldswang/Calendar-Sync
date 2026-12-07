@@ -1,0 +1,6 @@
+{
+  "name": "三峽支會行事曆管理",
+  "description": "同步台北活動一覽 Google Sheets 至三峽支會行事曆試算表（含刪除線、粉紅底線與紅字更新標記）及 Google 日曆即時排程管理網頁。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
